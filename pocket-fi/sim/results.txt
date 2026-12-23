@@ -1,0 +1,16 @@
+switch ON, no MCU, no load                     VBAT  9.00  VOUT  5.42  Iload  0.00A  +5V  5.00  SENSE 5.524  Preg  0.00W  Ibatt  +0.009A  Ijack  -0.00A
+switch ON, 1 A load                            VBAT  8.85  VOUT  5.40  Iload  1.00A  +5V  5.00  SENSE 5.432  Preg  3.45W  Ibatt  +1.009A  Ijack  -0.00A
+switch ON, 2 A load                            VBAT  8.70  VOUT  5.38  Iload  1.99A  +5V  5.00  SENSE 5.341  Preg  6.62W  Ibatt  +2.001A  Ijack  -0.00A
+MCU pin 5 HIGH (soft off)                      VBAT  8.96  VOUT  1.27  Iload  0.23A  +5V  5.00  SENSE 5.503  Preg  1.81W  Ibatt  +0.241A  Ijack  -0.00A
+slide switch OFF (pole B as inferred)          VBAT  8.97  VOUT  1.25  Iload  0.23A  +5V  0.00  SENSE 5.503  Preg  1.78W  Ibatt  +0.232A  Ijack  -0.00A
+
+battery at 9 V, 1 A load                       VBAT  8.85  VOUT  5.40  Iload  1.00A  +5V  5.00  SENSE 5.432  Preg  3.45W  Ibatt  +1.009A  Ijack  -0.00A
+battery at 8.4 V, 1 A load                     VBAT  8.25  VOUT  5.40  Iload  1.00A  +5V  5.00  SENSE 5.064  Preg  2.85W  Ibatt  +1.009A  Ijack  -0.00A
+battery at 8 V, 1 A load                       VBAT  7.85  VOUT  5.40  Iload  1.00A  +5V  5.00  SENSE 4.818  Preg  2.45W  Ibatt  +1.009A  Ijack  -0.00A
+battery at 7.5 V, 1 A load                     VBAT  7.35  VOUT  5.40  Iload  1.00A  +5V  5.00  SENSE 4.511  Preg  1.95W  Ibatt  +1.009A  Ijack  -0.00A
+battery at 7 V, 1 A load                       VBAT  6.86  VOUT  4.94  Iload  0.92A  +5V  5.00  SENSE 4.212  Preg  1.76W  Ibatt  +0.924A  Ijack  -0.00A
+battery at 6.5 V, 1 A load                     VBAT  6.37  VOUT  4.47  Iload  0.83A  +5V  4.67  SENSE 3.913  Preg  1.58W  Ibatt  +0.836A  Ijack  -0.00A
+battery at 6 V, 1 A load                       VBAT  5.89  VOUT  4.00  Iload  0.74A  +5V  4.19  SENSE 3.614  Preg  1.40W  Ibatt  +0.748A  Ijack  -0.00A
+
+9 V adapter in jack, 7.2 V battery, no load    VBAT  7.89  VOUT  5.42  Iload  0.00A  +5V  5.00  SENSE 4.844  Preg  0.00W  Ibatt  -4.604A  Ijack  +4.62A
+12 V adapter in jack, 7.4 V battery, no load   VBAT  9.48  VOUT  5.42  Iload  0.00A  +5V  5.00  SENSE 5.817  Preg  0.00W  Ibatt -13.838A  Ijack +13.85A

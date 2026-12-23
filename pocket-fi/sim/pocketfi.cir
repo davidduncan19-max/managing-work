@@ -1,0 +1,62 @@
+* Pocket-Fi v2.2 - netlist recovered from board photos
+* LM338 / 78L05 are behavioural models (typical figures: Vref 1.25 V, Iadj 50 uA, ~1.9 V dropout at 1 A).
+* The missing 8-pin MCU is replaced by a voltage source on pin 5 (VPB0).
+.param VBATT=9 VJACK=0 VPB0=0 RLOAD=5.4 SW_ON=1
+
+* --- battery, charge jack ---
+Vbatt  batp 0 {VBATT}
+Rbint  batp VBAT 0.15
+Vjack  jackp 0 {VJACK}
+Rjack  jackp VJACK {VJACK > 0 ? 0.1 : 1e9}
+D1     VJACK VBAT DSCH
+R8     VJACK blueA 1k
+DBLUE  blueA 0 DBLU
+
+* --- slide switch: pole A feeds the 78L05, pole B grounds ADJ when OFF (pole B inferred) ---
+RswA   VBAT VSW {SW_ON ? 0.02 : 1e9}
+RswB   ADJ  0   {SW_ON ? 1e9 : 0.02}
+
+* --- LM338T main regulator ---
+XU2    VBAT ADJ VOUT LM338
+R2     VOUT ADJ 1.8k
+R1     ADJ  0   5.6k
+C3     VBAT 0 0.33u
+C4     VOUT 0 0.33u
+Rload  VOUT 0 {RLOAD}
+R4     VOUT greenA 1k
+DGREEN greenA 0 DGRN
+
+* --- transistor that lets the MCU shut the main output down ---
+VPB0   PB0 0 {VPB0}
+R3     PB0 T1B 1k
+Q1     ADJ T1B 0 QNPN
+
+* --- 78L05 housekeeping supply ---
+XU1    VSW V5 REG5
+C1     VSW 0 0.33u
+C2     V5  0 0.33u
+Rmcu   V5  0 1k
+
+* --- fuel gauge divider to MCU pin 7 ---
+R9     VBAT SENSE 39k
+R10    SENSE 0 62k
+
+.subckt LM338 in adj out
+Bref x 0 V = max(0, min(V(adj)+1.25, V(in)-1.75-0.18*I(Vs)))
+Vs   x y 0
+Rs   y out 5m
+Fin  in 0 Vs 1
+Vfix x2 0 0
+Iadj in adj 50u
+.ends
+.subckt REG5 in out
+Bref x 0 V = max(0, min(5, V(in)-1.7))
+Vs   x y 0
+Rs   y out 0.5
+Fin  in 0 Vs 1
+.ends
+.model DSCH D(IS=1e-6 N=1.05 RS=0.05)
+.model DBLU D(IS=1e-24 N=2.2 RS=8)
+.model DGRN D(IS=1e-19 N=2.0 RS=5)
+.model QNPN NPN(BF=200 IS=1e-14)
+.end
