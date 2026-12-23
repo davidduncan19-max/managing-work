@@ -2,7 +2,7 @@
 
 Reverse engineered from photos of both sides of the board. Nothing here has been checked with a meter yet.
 
-**What it is:** a battery power supply with a push-button on/off and a battery "fuel" indicator. The best-supported purpose is a portable, self-backed-up supply for a small 5 V Wi-Fi router: the board is named "Pocket-Fi", the jack trace is printed "+9v plain", the output is ~5 V, the adapter and battery feed the same line, and the gauge divider tops out at 11.1 V if the chip used its internal 1.1 V reference. No published design or maker was found, so this is an inference. The 8-pin controller that runs the buttons and red LED is missing; its wiring matches an ATtiny25/45/85.
+**What it is:** a battery power supply with a push-button on/off and a battery "fuel" indicator. It is probably a power board for the [RMR Communications Pocket-Fi](http://www.rmrcom.com/2_1_pocket-fi.html), a lithium battery powered mini computer for testing Wi-Fi and internet speed in the field. The name matches, the jack trace is printed "+9v plain", the output is ~5 V, and the adapter and battery feed the same line. No internal photo or schematic of that product was found, so this is an inference. The 8-pin controller that runs the buttons and red LED is missing; its wiring matches an ATtiny25/45/85.
 
 | File | What it holds |
 |---|---|
