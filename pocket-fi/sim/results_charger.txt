@@ -1,0 +1,7 @@
+charger 12.6V/2A pack 10V load 0.50A: out wall 5.41 min 5.41 | into pack +1.48A, on batt -0.51 | pack node 10.22V | heat 2.4W
+charger 12.6V/2A pack 11.1V load 0.50A: out wall 5.41 min 5.41 | into pack +1.48A, on batt -0.51 | pack node 11.32V | heat 3.0W
+charger 12.6V/2A pack 12.2V load 0.50A: out wall 5.41 min 5.41 | into pack +0.02A, on batt -0.51 | pack node 12.20V | heat 3.4W
+charger 12.6V/1A pack 11.1V load 1.00A: out wall 5.40 min 5.40 | into pack -0.02A, on batt -1.01 | pack node 11.10V | heat 5.7W
+charger 16.8V/2A pack 14.8V load 0.50A: out wall 5.41 min 5.41 | into pack +1.48A, on batt -0.51 | pack node 15.02V | heat 4.8W
+charger 8.4V/2A pack 7.4V load 0.50A: out wall 5.41 min 5.41 | into pack +1.48A, on batt -0.51 | pack node 7.62V | heat 1.1W
+charger 8.4V/2A pack 8.0V load 0.50A: out wall 5.41 min 5.41 | into pack +0.02A, on batt -0.51 | pack node 8.00V | heat 1.3W
