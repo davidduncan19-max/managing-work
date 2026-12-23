@@ -1,5 +1,5 @@
 /* Runs the real compiled firmware on a simulated ATtiny85 (simavr) and checks its behaviour.
- * Usage: test_ups firmware.elf cells */
+ * Usage: test_ups firmware.elf cells [R10 in kohm] */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -10,6 +10,7 @@
 
 static avr_t *a;
 static int fails, ledrise, off, led;
+static double r10;
 
 static avr_irq_t *pin(int n) { return avr_io_getirq(a, AVR_IOCTL_IOPORT_GETIRQ('B'), n); }
 static void h_out(struct avr_irq_t *i, uint32_t v, void *p) { (void)i; (void)p; off = v; }
@@ -21,8 +22,12 @@ static void h_led(struct avr_irq_t *i, uint32_t v, void *p)
 }
 static void batt(double v)
 {
-    avr_raise_irq(avr_io_getirq(a, AVR_IOCTL_ADC_GETIRQ, ADC_IRQ_ADC1),
-                  (uint32_t)(v * 1000 * 4.3 / 43.3 + .5));
+    /* 78L05 needs about 1.7 V of headroom, so the chip's supply sags with a flat pack.
+     * The pin is clamped just above the supply. */
+    double vcc = v - 1.7 < 5 ? v - 1.7 : 5, p = v * r10 / (39 + r10);
+    if (p > vcc + .5) p = vcc + .5;
+    a->vcc = a->avcc = a->aref = vcc * 1000;
+    avr_raise_irq(avr_io_getirq(a, AVR_IOCTL_ADC_GETIRQ, ADC_IRQ_ADC1), (uint32_t)(p * 1000 + .5));
 }
 static void run(double s)
 {
@@ -43,6 +48,7 @@ int main(int c, char **v)
 {
     if (c < 3) return 2;
     double n = atoi(v[2]);
+    r10 = c > 3 ? atof(v[3]) : n == 2 ? 62 : n == 3 ? 22 : 15;
     elf_firmware_t f;
     memset(&f, 0, sizeof f);
     if (elf_read_firmware(v[1], &f)) return 2;
@@ -82,6 +88,11 @@ int main(int c, char **v)
     batt(n * (cut + .2)); run(30); chk("battery rebound alone does not restart", off);
     batt(n * 3.95); run(6.5);      chk("charger back: restarts by itself", !off);
     run(3600);                     chk("still on after 1 simulated hour", !off);
+    if (n == 2) {
+        avr_reset(a); off = 0;
+        batt(4.6); run(3);         chk("nearly dead pack (4.6 V) is not mistaken for full", off);
+        batt(8.4); run(8);         chk("full 8.4 V charger reading restarts it", !off);
+    }
     printf("%s\n", fails ? "SOME TESTS FAILED" : "ALL PASSED");
     return fails != 0;
 }

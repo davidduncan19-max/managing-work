@@ -3,7 +3,11 @@
  *
  * Pin 2 PB3  POWER button (pressed = high)    Pin 5 PB0  output off when HIGH (drives T1)
  * Pin 3 PB4  red LED                          Pin 6 PB1  FUEL button (pressed = high)
- * Pin 7 PB2  battery sense, R9 39k / R10 4.3k (ADC1, measured against the 5 V rail)
+ * Pin 7 PB2  battery sense, R9 39k / R10 (ADC1, measured against the 5 V rail)
+ *
+ * R10 is 62k as built, which reads up to 8.1 V: right for a 2S pack, too low for 3S and 4S.
+ * The 3S build needs R10 changed to 22k and the 4S build needs 15k. On an unmodified board
+ * they would read a dead pack as full and never shut off.
  *
  * This program does NOT control charging and cannot disconnect the battery.
  * The pack needs its own protection board and the jack needs a matching CC/CV charger.
@@ -26,8 +30,15 @@
 #define CAL 1000UL
 #endif
 
-/* mV at the battery for a full-scale reading: 5000 * (39 + 4.3) / 4.3 */
-#define FULL_MV (50349UL * CAL / 1000UL)
+/* R10 in ohms for this build, and mV at the battery for a full-scale reading */
+#ifndef R10
+#define R10 (CELLS == 2 ? 62000UL : CELLS == 3 ? 22000UL : 15000UL)
+#endif
+#define FULL_MV (5000UL * ((39000UL + R10) / 100) / (R10 / 100) * CAL / 1000UL)
+
+/* 1.1 V reference read against the supply. Above this the 5 V rail has sagged below about
+ * 4.3 V, so the pack is nearly dead and the ratio reading would look falsely full. */
+#define SAG_COUNT 262
 
 #if CELLS == 2              /* LM338T needs about 7 V in, so 2S must stop early */
 #define CELL_OFF  3500UL
@@ -46,14 +57,24 @@
 #define TICK_MS 20
 #define SECS(s) ((s) * 1000UL / TICK_MS)
 
+static uint16_t adc(void)
+{
+    ADCSRA |= _BV(ADSC);
+    while (ADCSRA & _BV(ADSC)) ;
+    return ADC;
+}
+
 static uint16_t cell_mv(void)
 {
     uint32_t sum = 0;
-    for (uint8_t i = 0; i < 16; i++) {
-        ADCSRA |= _BV(ADSC);
-        while (ADCSRA & _BV(ADSC)) ;
-        sum += ADC;
-    }
+    ADMUX = _BV(MUX3) | _BV(MUX2);          /* 1.1 V reference */
+    _delay_ms(1);
+    adc();
+    uint16_t ref = adc();
+    ADMUX = _BV(MUX0);                      /* back to the battery */
+    adc();
+    if (ref > SAG_COUNT) return 0;
+    for (uint8_t i = 0; i < 16; i++) sum += adc();
     return (uint16_t)((sum * (FULL_MV / CELLS / 16)) / 1024);
 }
 
@@ -121,6 +142,6 @@ int main(void)
         if (++blink >= SECS(2)) blink = 0;
         led(flat || (mv < CELL_WARN && blink < 5));
 
-        _delay_ms(TICK_MS - 2);
+        _delay_ms(TICK_MS - 4);
     }
 }

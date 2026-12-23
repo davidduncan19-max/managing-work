@@ -1,7 +1,17 @@
 # ATtiny85 small-UPS firmware
 
-Adds button, gauge and low-battery behaviour to an unmodified Pocket-Fi v2.2 board.
-Flash the `.hex` that matches the lithium-ion pack: 2S (7.4 V), 3S (11.1 V) or 4S (14.8 V).
+Adds button, gauge and low-battery behaviour to a Pocket-Fi v2.2 board.
+
+| Pack | File | Resistor R10 |
+|---|---|---|
+| 7.4 V (2S) | `pocketfi_ups_2S.hex` | 62k, as built |
+| 11.1 V (3S) | `pocketfi_ups_3S.hex` | must be changed to 22k |
+| 14.8 V (4S) | `pocketfi_ups_4S.hex` | must be changed to 15k |
+
+**Without the R10 change, the 3S and 4S programs never shut off on low battery.** Hex files built before
+this table existed assumed R10 was 4.3k and never shut off with any pack. Reflash any chip programmed with them.
+
+Check before trusting a board: with 7.4 V on the battery connector, pin 7 of the chip socket should read about 4.5 V.
 
 | Input / event | Result |
 |---|---|
@@ -12,7 +22,7 @@ Flash the `.hex` that matches the lithium-ion pack: 2S (7.4 V), 3S (11.1 V) or 4
 | Battery flat for 5 s | Output off, red LED solid (3.2 V/cell; 3.5 V/cell for 2S) |
 | Charger returns, 3.8 V/cell for 5 s | Output back on by itself |
 
-`make` builds, `make test` runs the compiled program on a simulated chip, `make flash CELLS=3` programs it.
+`make` builds, `make test` runs the compiled program on a simulated chip, `make flash CELLS=3` programs it. `R10` (ohms) and `CAL` can be overridden with `-D`.
 
 ## Limits
 

@@ -16,7 +16,7 @@ d.add(e.Line().at((5,Y)).to((22,Y))); d.add(e.Label().at((7,Y+.2)).label('VBAT  
 d.add(e.Dot().at((6,Y))); d.add(e.Battery().at((6,Y-3)).to((6,Y)).reverse().label('J2 battery\n(round pad = +)','bottom')); G((6,Y-3))
 # divider
 d.add(e.Dot().at((9.5,Y))); d.add(e.Resistor().at((9.5,Y)).to((9.5,Y-2.2)).label('R9 39k','bottom')); d.add(e.Dot().at((9.5,Y-2.2)))
-d.add(e.Resistor().at((9.5,Y-2.2)).to((9.5,Y-4.4)).label('R10 4.3k','bottom')); G((9.5,Y-4.4))
+d.add(e.Resistor().at((9.5,Y-2.2)).to((9.5,Y-4.4)).label('R10 62k','bottom')); G((9.5,Y-4.4))
 d.add(e.Line().at((9.5,Y-2.2)).to((8.3,Y-2.2))); d.add(e.Tag().left().at((8.3,Y-2.2)).label('SENSE'))
 # slide A
 d.add(e.Dot().at((13,Y))); d.add(e.Switch().at((13,Y)).to((13,Y-2.2)).label('S1A slide\nswitch','bottom')); d.add(e.Line().to((13,Y-3)))

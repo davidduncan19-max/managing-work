@@ -39,7 +39,7 @@ Rmcu   V5  0 1k
 
 * --- fuel gauge divider to MCU pin 7 ---
 R9     VBAT SENSE 39k
-R10    SENSE 0 4.3k
+R10    SENSE 0 62k
 
 .subckt LM338 in adj out
 Bref x 0 V = max(0, min(V(adj)+1.25, V(in)-1.75-0.18*I(Vs)))
