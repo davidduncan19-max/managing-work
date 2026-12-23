@@ -1,0 +1,19 @@
+net,connected pins,layer evidence,confidence
+VJACK,J1 centre pin; D1 anode; R8.1,bottom,high
+VBAT,D1 cathode; J2 battery + (round pad); U2 LM338 IN; S1A common; R9.1; C3.1,bottom + top,high (C3 pads partly hidden)
+VSW,S1A throw; U1 78L05 IN (pin 3); C1.1,bottom + top,high
++5V,U1 OUT (pin 1); C2.1; MCU pin 8; 4-pin socket pin 2; Power button; Fuel button,bottom,high
+VOUT,U2 OUT; R2.1; C4.1; Green LED anode; J3 power out + (round pad),bottom,high
+ADJ,U2 ADJ; R2.2; R1.1; T1 collector; slide switch pole B,top + bottom,high (switch end hidden)
+SENSE,R9.2; R10.1; MCU pin 7,bottom + top,medium (runs under socket)
+PWR,Power button; R6.1; MCU pin 2,bottom + top,medium (runs under heatsink and socket)
+FUEL,Fuel button; R7.1; MCU pin 6,bottom,high
+RED,MCU pin 3; R5.1,bottom,high
+RED_LED,R5.2; Red LED anode,bottom,high
+PB0,MCU pin 5; R3.1,bottom,high
+T1_BASE,R3.2; T1 base,bottom,high
+GREEN_K,Green LED cathode; R4.1,bottom,high
+BLUE_A,R8.2; Blue LED anode,bottom,high
+RST,MCU pin 1; 4-pin socket pin 1,bottom,high
+GND,J1 sleeve; J2 - and J3 - (square pads); U1 pin 2; T1 emitter; MCU pin 4; R1.2; R4.2; R6.2; R7.2; R10.2; C1.2; C2.2; C3.2; C4.2; Blue and Red LED cathodes,top pour,high where the pad is visible; assumed under parts
+UNKNOWN,4-pin socket pins 3 and 4; remaining slide-switch pads; third jack pad,not visible,check with meter
